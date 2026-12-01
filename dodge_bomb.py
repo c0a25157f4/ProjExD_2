@@ -30,7 +30,8 @@ def check_bound(rct: pg.Rect) -> tuple[bool, bool]:
 
 def gameover(screen: pg.Surface) -> None:
     scr_img = pg.Surface((WIDTH, HEIGHT))
-    pg.draw.rect(scr_img, (0, 0, 0), (0, 0, WIDTH, HEIGHT))
+    pg.draw.rect(scr_img, (0, 0, 0, 200), (0, 0, WIDTH, HEIGHT))
+    
     scr_img.set_alpha(200)
 
     fonto = pg.font.Font(None, 80)
@@ -45,6 +46,7 @@ def gameover(screen: pg.Surface) -> None:
     scr_img.blit(kk_2img, kk_right_rct)
 
     screen.blit(scr_img, [0, 0])
+
     pg.display.update()
     time.sleep(5)
 
